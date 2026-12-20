@@ -4,6 +4,7 @@ import { createOpenAICompatible } from '@ai-sdk/openai-compatible'
 import { HttpsProxyAgent } from 'https-proxy-agent'
 import nodeFetch from 'node-fetch'
 import { Readable } from 'node:stream'
+import { REVISION_COMPARISON_PROMPT } from './RevisionComparison.mjs'
 
 /**
  * Configures the AI SDK provider, optional HTTP proxy, and model selection
@@ -137,7 +138,8 @@ Ground every answer in the project, not in guesses:
 
 The user's message can end with an <editor-context> block naming the open file and what is selected in it; it comes again when the user opens another file. Use it, but do not quote it back.
 
-Answer in the language of the user's latest message, whatever language the document is in. Keep answers short and practical, in Markdown: LaTeX source in fenced code blocks, inline math in $...$ and displayed math in $$...$$, and a dollar sign that is not math as \\$. When a request is unclear, ask one short question first.`
+Answer in the language of the user's latest message, whatever language the document is in. Keep answers short and practical, in Markdown: LaTeX source in fenced code blocks, inline math in $...$ and displayed math in $$...$$, and a dollar sign that is not math as \\$. When a request is unclear, ask one short question first.` +
+  REVISION_COMPARISON_PROMPT
 
 export default {
   isConfigured,

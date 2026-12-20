@@ -42,6 +42,12 @@
   Figure 1: A screenshot of a project being edited in Ayakaleaf Pro Edition.
 </p>
 
+> [!TIP]
+> **Fork Enhancements (`tianyu-z/ayakaleaf-pro`)** — Ready-to-run local deployment in [`deploy/`](deploy/README.md):
+> - **Full TeX Live 2026 (`scheme-full`)**: In-container full TeX Live 2026 compilation while preserving Overleaf's hardened `texmf.cnf` (no Docker-in-Docker sibling container required).
+> - **TeX Live 2026 Compatibility Fixes**: Verified SHA-256 patches for `thmtools 0.76` (`\c@theorem already defined` under LaTeX 2026 `newcounteralias`) and `arydshln 1.76` (`Extra }, or forgotten $` at `tabular*` end under modern `array`); see [`deploy/texlive-compat/README.md`](deploy/texlive-compat/README.md).
+> - **Built-in `/revision-comparison` AI Assistant Skill**: Integrated contextual before/after manuscript comparison workflow and UTF-8 SHA-256 verification tools in Workbench (`services/web/modules/workbench/app/src/`).
+
 ## Ayakaleaf Pro Edition
 Ayakaleaf Pro is an enhanced version of Overleaf with almost all features and capabilities. For details, please check [Ayakaleaf Pro](https://ayakaleaf-pro.ayaka.space) page. Features in Ayakaleaf Pro include: 
 

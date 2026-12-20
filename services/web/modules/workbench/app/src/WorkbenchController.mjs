@@ -19,6 +19,7 @@ import {
   SYSTEM_PROMPT,
 } from './WorkbenchAiClient.mjs'
 import { CLIENT_TOOLS, convertWorkbenchMessages } from './WorkbenchTools.mjs'
+import { REVISION_COMPARISON_TOOLS } from './RevisionComparison.mjs'
 import { WEB_SEARCH_TOOL, isWebSearchConfigured } from './WebSearchTool.mjs'
 import { DOCS_SEARCH_TOOL, isDocsSearchConfigured } from './DocsSearchTool.mjs'
 import { WEB_FETCH_TOOL, isWebFetchConfigured } from './WebFetchTool.mjs'
@@ -121,7 +122,7 @@ async function chat(req, res) {
   const webSearch = enabledTools.includes('web_search') && isWebSearchConfigured()
   const docsSearch = enabledTools.includes('search_docs') && isDocsSearchConfigured()
   const webFetch = enabledTools.includes('web_fetch') && isWebFetchConfigured()
-  const tools = { ...CLIENT_TOOLS }
+  const tools = { ...CLIENT_TOOLS, ...REVISION_COMPARISON_TOOLS }
   if (webSearch) tools.web_search = WEB_SEARCH_TOOL
   if (docsSearch) tools.search_docs = DOCS_SEARCH_TOOL
   if (webFetch) tools.web_fetch = WEB_FETCH_TOOL

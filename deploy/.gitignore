@@ -1,0 +1,5 @@
+.env
+local-account.txt
+verification*.json
+__pycache__/
+*.py[cod]

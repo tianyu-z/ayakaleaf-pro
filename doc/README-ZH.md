@@ -42,6 +42,12 @@
   图 1：在 Ayakaleaf Pro Edition 中编辑项目的截图。
 </p>
 
+> [!TIP]
+> **本仓库修复与增强说明（`tianyu-z/ayakaleaf-pro`）** — 开箱即用的本地部署配置见 [`deploy/`](../deploy/README.md)：
+> - **内置完整版 TeX Live 2026（`scheme-full`）**：在保留 Overleaf 安全配置 `texmf.cnf` 的前提下直接集成完整宏包，无需配置 Docker sibling 沙箱容器即可在容器内完整编译中英文模板。
+> - **TeX Live 2026 宏包兼容性修复**：内置带 SHA-256 校验的 `thmtools 0.76`（修复共享定理计数器在 LaTeX 2026 `newcounteralias` 下报 `\c@theorem already defined`）与 `arydshln 1.76`（修复新版 `array` 下 `tabular*` 结尾报 `Extra }, or forgotten $`）补丁，详见 [`deploy/texlive-compat/README.md`](../deploy/texlive-compat/README.md)。
+> - **AI 助手内置 `/revision-comparison` 修订对比技能**：在 Workbench 后端集成了文稿修改前后对比工作流与 UTF-8 SHA-256 哈希核验工具。
+
 ## Ayakaleaf Pro 版
 Ayakaleaf Pro 是 Overleaf 的增强版本，具备几乎全部功能与能力。详情请参阅 [Ayakaleaf Pro](https://ayakaleaf-pro.ayaka.space) 页面。Ayakaleaf Pro 的功能包括：
 

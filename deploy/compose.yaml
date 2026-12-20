@@ -1,0 +1,60 @@
+name: ayakaleaf-local
+services:
+  sharelatex:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: ayakaleaf-local:6.3.4-revision-comparison
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "127.0.0.1:${AYAKALEAF_PORT:-18322}:80"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      OVERLEAF_APP_NAME: Ayakaleaf Pro
+      OVERLEAF_SITE_URL: ${OVERLEAF_SITE_URL:-http://127.0.0.1:18322}
+      OVERLEAF_MONGO_URL: mongodb://mongo/sharelatex?replicaSet=overleaf
+      OVERLEAF_REDIS_HOST: redis
+      REDIS_HOST: redis
+      V1_HISTORY_URL: http://sharelatex:3100/api
+      EMAIL_CONFIRMATION_DISABLED: "true"
+      ENABLED_LINKED_FILE_TYPES: project_file,project_output_file
+      ENABLE_CONVERSIONS: "true"
+      SANDBOXED_COMPILES: "false"
+      DOCKER_RUNNER: "false"
+      SANDBOXED_COMPILES_SIBLING_CONTAINERS: "false"
+      AI_ENABLED: "true"
+      AI_API_MODE: chat
+      AI_MAX_STEPS: "40"
+    volumes:
+      - overleaf-data:/var/lib/overleaf
+    stop_grace_period: 60s
+  mongo:
+    image: mongo:8.0
+    restart: unless-stopped
+    command: ["mongod", "--replSet", "overleaf", "--bind_ip_all"]
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "mongosh --quiet --eval 'try { rs.status().ok } catch (e) { rs.initiate({_id: \"overleaf\", members: [{_id: 0, host: \"mongo:27017\"}] }).ok }' | grep -q 1"
+      interval: 5s
+      timeout: 10s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+volumes:
+  overleaf-data:
+  mongo-data:
+  redis-data:
